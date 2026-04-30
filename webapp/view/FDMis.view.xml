@@ -1,0 +1,144 @@
+<mvc:View
+    controllerName="com.fdmis.fdmis.controller.FDMis"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Page id="page">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title text="Payer-wise Summary" />
+                </contentLeft>
+                <contentRight>
+                    <HBox>
+                        <Label
+                            text="Company Code:"
+                            class="sapUiTinyMarginEnd"
+                            required="true"
+                        />
+                        <Input
+                            id="comCodeInput"
+                            liveChange="onCompanyCodeChange"
+                            width="50px"
+                            value="1000"
+                        />
+                        <ToolbarSpacer width="12px" />
+                        <Label
+                            text="Product Type:"
+                            class="sapUiTinyMarginEnd"
+                            required="true"
+                        />
+                        <Input
+                            id="prodTypeInput"
+                            width="50px"
+                            liveChange="onProdTypeChange"
+                            required="true"
+                        />
+                        <Label
+                            text="As-on-Date"
+                            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                            required="true"
+                        />
+                        <DatePicker
+                            id="onDatePicker"
+                            class="noKeyboard"
+                            width="120px"
+                            change="onDateChange"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd-MM-yyyy"
+                            required="true"
+                        />
+                        <ToolbarSpacer width="12px" />
+                        <Button
+                            text="Go"
+                            type="Emphasized"
+                            press="onGoPress"
+                            class="sapUiTinyMarginBegin"
+                        />
+                        <Button
+                            text="View Chart"
+                            icon="sap-icon://bar-chart"
+                            type="Neutral"
+                            press="onChartPress"
+                            class="sapUiTinyMarginBegin"
+                        />
+                        <Button
+                            icon="sap-icon://excel-attachment"
+                            type="Success"
+                            press="onExportPress"
+                            class="sapUiTinyMarginBegin"
+                        />
+                    </HBox>
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <Table
+            id="FDTable"
+            class="productsTable"
+            sticky="ColumnHeaders"
+            updateFinished="onTableUpdateFinished"
+        >
+            <columns>
+                <Column>
+                    <Text text="Payer" />
+                </Column>
+                <Column>
+                    <Text text="Name of The Bank" />
+                </Column>
+                <Column>
+                    <Text text="Board Limit" />
+                </Column>
+                <Column>
+                    <Text text="Current FD" />
+                </Column>
+                <Column>
+                    <Text text="Callable" />
+                </Column>
+                <Column>
+                    <Text text="Non-Callable" />
+                </Column>
+                <Column>
+                    <Text text="FD-Lein" />
+                </Column>
+                <Column>
+                    <Text text="FD Free Of Charge" />
+                </Column>
+                <Column>
+                    <Text text="Avg FD Rate" />
+                </Column>
+                <Column>
+                    <Text text="Balance FD Limits" />
+                </Column>
+                <Column>
+                    <Text text="New FD" />
+                </Column>
+                <Column>
+                    <Text text="Total FD with Proposed Amount" />
+                </Column>
+            </columns>
+            <dependents>
+                <ColumnListItem
+                    id="FDTableItem"
+                    type="Navigation"
+                    press="onRowPress"
+                >
+                    <cells>
+                        <Text text="{Payer}" />
+                        <Text text="{BankName}" />
+                        <Text text="{BoardLimit}" />
+                        <Text text="{CurrentFD}" />
+                        <Text text="{Callable}" />
+                        <Text text="{NonCallable}" />
+                        <Text text="{FD_Lein}" />
+                        <Text text="{FD_FreeOfCharge}" />
+                        <Text text="{AvgFDRate}" />
+                        <Text text="{BalanceFDLimits}" />
+                        <Text text="{NewFD}" />
+                        <Text text="{TotalFDwithProposedAmount}" />
+                    </cells>
+                </ColumnListItem>
+            </dependents>
+        </Table>
+    </Page>
+</mvc:View>
